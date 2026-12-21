@@ -173,7 +173,7 @@ canvas{display:block;image-rendering:pixelated;outline:1px solid var(--line);out
   <!-- ATTENTION -->
   <section id="v-attn" role="tabpanel" aria-labelledby="t-attn" hidden>
     <div class="card" style="display:flex;flex-direction:column;gap:16px">
-      <p class="hint">Each row is a token <em>looking back</em>; each column is an earlier token it can see. Brighter means more attention. The upper triangle is empty because a token can never see the future.</p>
+      <p class="hint">Each row is a token <em>looking back</em>; each column is an earlier token it can see. Brighter amber means more attention. The upper triangle is empty because a token can never see the future.</p>
       <div class="attn-controls">
         <label class="knob" for="layer">layer <input type="range" id="layer" min="0" max="23" value="12"><output id="layer-o">12</output></label>
         <label class="knob" for="head">head <select id="head"><option value="avg">average of all</option></select></label>
@@ -185,7 +185,7 @@ canvas{display:block;image-rendering:pixelated;outline:1px solid var(--line);out
       </div>
       <div class="heat-wrap"><canvas id="heat" width="10" height="10" aria-label="Attention heatmap"></canvas></div>
       <div class="tip" id="heat-tip">Hover the heatmap for exact weights.</div>
-      <p class="hint">Why ignore the first token? Many heads park most of their attention on it when they have nothing useful to look at (an "attention sink"). Leaving it in makes everything else look black.</p>
+      <p class="hint">Why ignore the first token? Many heads park most of their attention on it when they have nothing useful to look at (an "attention sink"). Leaving it in makes everything else look dark.</p>
     </div>
   </section>
 
@@ -360,7 +360,7 @@ function drawAttnTokens(){
     else if (j < state.attnRow){
       const a = Math.min(1, row[j] / m);
       el.style.background = `rgba(var(--heat-rgb),${(a*0.85).toFixed(3)})`;
-      if (a > 0.55) el.style.color = "#fff";
+      if (a > 0.55) el.style.color = "#100F0C";
     }
     el.title = `id ${t.id} · attention ${(row[j]*100).toFixed(2)}%`;
     el.addEventListener("click", () => { state.attnRow = j; drawAttnTokens(); drawHeat(); });
